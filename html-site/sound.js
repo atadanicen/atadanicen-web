@@ -73,9 +73,8 @@ function setSound(isOn) {
 	nowPlaying.hidden = !isOn;
 	playPop(isOn ? 880 : 440);
 	if (isOn) playTrack(trackInFocus());
-	if (!isOn) spotifyController?.pause();
-	else if (spotifyController) spotifyController.resume();
-	else if (!window.onSpotifyIframeApiReady) loadSpotify();
+	if (isOn) spotifyController?.resume();
+	else spotifyController?.pause();
 }
 
 function centeredPhoto() {
@@ -129,3 +128,6 @@ if (matchMedia("(hover: hover)").matches) {
 		rootMargin: "-35% 0px -35% 0px",
 	}).observe(boardWindow);
 }
+
+// Phones only allow play() during a tap, so the player must already exist when the sound button is tapped.
+loadSpotify();
