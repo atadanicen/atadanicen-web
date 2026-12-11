@@ -867,7 +867,8 @@ mark {
 	background: var(--ink);
 	box-shadow: var(--shadow);
 }
-.now-playing[hidden] { display: none; }
+/* Spotify's embed does no loading while display: none, so the off state only hides it visually. */
+.now-playing[inert] { opacity: 0; }
 .now-playing iframe { display: block; border: 0; }
 @media (max-width: 560px) {
 	.now-playing { left: 0.5rem; right: 0.5rem; bottom: 0.5rem; width: auto; }

@@ -61,20 +61,23 @@ function loadSpotify() {
 	document.body.append(script);
 }
 
-function playTrack(track) {
+function loadTrack(track) {
 	if (track.uri === currentTrack.uri) return;
 	currentTrack = track;
-	showOnRecord(track);
+	if (isSoundOn()) showOnRecord(track);
 	spotifyController?.loadEntity(track.uri);
 }
 
 function setSound(isOn) {
 	for (const toggle of soundToggles) toggle.setAttribute("aria-pressed", String(isOn));
-	nowPlaying.hidden = !isOn;
+	nowPlaying.inert = !isOn;
 	playPop(isOn ? 880 : 440);
-	if (isOn) playTrack(trackInFocus());
-	if (isOn) spotifyController?.resume();
-	else spotifyController?.pause();
+	if (isOn) {
+		showOnRecord(currentTrack);
+		spotifyController?.resume();
+	} else {
+		spotifyController?.pause();
+	}
 }
 
 function centeredPhoto() {
@@ -93,7 +96,6 @@ function trackInFocus() {
 
 for (const toggle of soundToggles) {
 	toggle.addEventListener("click", () => {
-		if (toggle.closest(".cork")) isBoardInFocus = true;
 		setSound(!isSoundOn());
 	});
 }
@@ -106,7 +108,7 @@ let boardScrollTimer;
 boardWindow.addEventListener("scroll", () => {
 	clearTimeout(boardScrollTimer);
 	boardScrollTimer = setTimeout(() => {
-		if (isSoundOn() && isBoardInFocus) playTrack(trackOf(centeredPhoto()));
+		if (isBoardInFocus) loadTrack(trackOf(centeredPhoto()));
 	}, 200);
 });
 
@@ -115,7 +117,7 @@ function setBoardFocus(isFocused) {
 	clearTimeout(focusTimer);
 	focusTimer = setTimeout(() => {
 		isBoardInFocus = isFocused;
-		if (isSoundOn()) playTrack(trackInFocus());
+		loadTrack(trackInFocus());
 	}, 500);
 }
 
@@ -129,5 +131,6 @@ if (matchMedia("(hover: hover)").matches) {
 	}).observe(boardWindow);
 }
 
-// Phones only allow play() during a tap, so the player must already exist when the sound button is tapped.
+// Phones only allow play() during a tap, and loadEntity() rebuilds the Spotify player, dropping a play() sent meanwhile.
+// So the song in focus is loaded ahead of time and a tap only has to resume() it.
 loadSpotify();
