@@ -48,7 +48,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; }
+html, .board-window { scroll-behavior: smooth; }
 
 body {
 	font-family: var(--font);
@@ -820,7 +820,7 @@ mark {
 
 @media (prefers-reduced-motion: reduce) {
 	*, *::before, *::after { animation: none !important; transition: none !important; }
-	html { scroll-behavior: auto; }
+	html, .board-window { scroll-behavior: auto; }
 }
 
 .sound-toggle {
@@ -870,6 +870,7 @@ mark {
 /* Spotify's embed does no loading while display: none, so the off state only hides it visually. */
 .now-playing[inert] { opacity: 0; }
 .now-playing iframe { display: block; border: 0; }
+.board-window figure[data-track] { cursor: pointer; }
 @media (max-width: 560px) {
 	.now-playing { left: 0.5rem; right: 0.5rem; bottom: 0.5rem; width: auto; }
 }

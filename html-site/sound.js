@@ -4,6 +4,7 @@ const recordText = record.querySelector('textPath[href="#circle"]');
 const recordPlace = record.querySelector(".record-place");
 const nowPlaying = document.querySelector(".now-playing");
 const boardWindow = document.querySelector(".board-window");
+const canHover = matchMedia("(hover: hover)").matches;
 let audioContext;
 let spotifyController;
 let currentTrack = trackOf(record);
@@ -100,6 +101,14 @@ for (const toggle of soundToggles) {
 	});
 }
 
+boardWindow.addEventListener("click", (event) => {
+	const photo = event.target.closest("figure[data-track]");
+	if (!photo) return;
+	photo.scrollIntoView({ inline: "center", block: "nearest" });
+	loadTrack(trackOf(photo));
+	if (!isSoundOn()) setSound(true);
+});
+
 document.addEventListener("click", (event) => {
 	if (isSoundOn() && event.target.closest("a, button:not(.sound-toggle)")) playPop(520);
 });
@@ -108,7 +117,7 @@ let boardScrollTimer;
 boardWindow.addEventListener("scroll", () => {
 	clearTimeout(boardScrollTimer);
 	boardScrollTimer = setTimeout(() => {
-		if (isBoardInFocus) loadTrack(trackOf(centeredPhoto()));
+		if (isBoardInFocus && (canHover || !isSoundOn())) loadTrack(trackOf(centeredPhoto()));
 	}, 200);
 });
 
@@ -117,11 +126,11 @@ function setBoardFocus(isFocused) {
 	clearTimeout(focusTimer);
 	focusTimer = setTimeout(() => {
 		isBoardInFocus = isFocused;
-		loadTrack(trackInFocus());
+		if (canHover || !isSoundOn()) loadTrack(trackInFocus());
 	}, 500);
 }
 
-if (matchMedia("(hover: hover)").matches) {
+if (canHover) {
 	const board = boardWindow.closest(".tile");
 	board.addEventListener("pointerenter", () => setBoardFocus(true));
 	board.addEventListener("pointerleave", () => setBoardFocus(false));
