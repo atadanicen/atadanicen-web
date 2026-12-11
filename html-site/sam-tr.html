@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="tr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>SAM'i nasıl geliştiriyorum · Atadan Icen</title>
+	<meta name="description" content="Multimodal RAG tabanlı çalışma asistanı Smart Academic Mate'in yapım günlüğü: neler kurdum, neler denedim, nelerden vazgeçtim, neleri ölçtüm.">
+	<meta name="author" content="Atadan Icen">
+	<meta name="theme-color" content="#f6ead6">
+	<link rel="icon" href="/favicon.ico" sizes="32x32">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+	<link rel="canonical" href="https://atadanicen.com/sam-tr.html">
+	<link rel="alternate" hreflang="en" href="https://atadanicen.com/sam.html">
+	<link rel="alternate" hreflang="tr" href="https://atadanicen.com/sam-tr.html">
+	<link rel="alternate" hreflang="x-default" href="https://atadanicen.com/sam.html">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="SAM'i nasıl geliştiriyorum · Atadan Icen">
+	<meta property="og:description" content="Smart Academic Mate'in yapım günlüğü: neler kurdum, denedim, bıraktım ve ölçtüm.">
+	<meta property="og:url" content="https://atadanicen.com/sam-tr.html">
+	<meta property="og:site_name" content="Atadan Icen">
+	<meta property="og:image" content="https://atadanicen.com/images/atadanicen.jpg">
+	<meta property="og:image:width" content="480">
+	<meta property="og:image:height" content="640">
+	<meta property="og:locale" content="tr_TR">
+	<meta name="twitter:card" content="summary">
+	<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="fonts/archivo-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<div class="page">
+		<header class="nav">
+			<a href="tr.html" class="nav-logo" aria-label="Ana sayfa"><svg class="logo-mark" viewBox="18 0 80 80" aria-hidden="true"><text class="logo-letters" x="27" y="78">aı</text><g class="logo-throw"><g transform="translate(60 3) scale(.5) rotate(-20 32 32)"><g class="logo-ball-body"><circle class="ball-shadow" cx="35" cy="35" r="27"/><path class="ball-bottom" d="M5,32 A27,27 0 0 0 59,32 Z"/><path class="ball-lid" d="M5,32 A27,27 0 0 1 59,32 Z"/><circle class="ball-button" cx="32" cy="32" r="6.5"/></g></g></g><path class="ball-sparks" d="M76,-4 V-10 M93,4 L98,-1 M59,4 L54,-1"/></svg></a>
+			<nav>
+				<a href="tr.html#projeler" class="pill">Projeler</a>
+			</nav>
+			<div class="nav-actions">
+				<a href="sam.html" class="pill" hreflang="en" lang="en" aria-label="English"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+				<a href="tr.html#iletisim" class="pill">İletişim ↗</a>
+			</div>
+		</header>
+
+		<main class="journal">
+			<p class="tag">Yapım günlüğü</p>
+			<h1 class="section-title">SAM'i nasıl geliştiriyorum</h1>
+			<p class="journal-intro">SAM (Smart Academic Mate) bir çalışma asistanı. Öğrenciler ders materyallerini yüklüyor; SAM de cevaplarını doğrudan bu materyallerdeki sayfalara dayandırıyor ve bilgiyi nereden aldığını gösteriyor. Haziran 2024'ten beri tek başıma geliştiriyorum. Bu süreçte onu üç farklı framework'le yeniden yazdım, sekiz kadar farklı barındırma düzenine taşıdım, vektör veritabanını üç kez değiştirdim ve iki kez projeyi bırakmanın eşiğine geldim. Bu da o sürecin günlüğü: neler kurdum, neler denedim, nelerden vazgeçtim ve neleri ölçtüm.</p>
+			<p class="chip">Next.js · Convex · Vercel AI SDK · Voyage multimodal · Qdrant · Restate · Python · R2 · Polar</p>
+
+			<ol class="timeline">
+				<li class="timeline-year"><h2>2024</h2></li>
+				<li class="entry">
+					<p class="entry-meta"><time datetime="2024-06">Haz 2024</time><span class="tag">Başladım</span></p>
+					<h3>Her şey nasıl başladı</h3>
+					<p>Haziran 2024'te kendi ürünümü yapmak için Buildspace Nights &amp; Weekends Season 5'e katıldım. Ne yapacağımı düşünürken arkadaşlarımın sınavlarda ne kadar zorlandığını gördüm. Finallere çoğu zaman yorgun ve zamanımız tükenmiş hâlde giriyorduk. SAM'e bu durumu biraz olsun değiştirmek için başladım.</p>
+					<p>İsmi, sınavlardan önceki en zor geceleri atlatmamıza yardım eden arkadaşım Sami'den geliyor. SophiAID, ExamEase ve CramGenie gibi isimler üzerinde günlerce düşündükten sonra Smart Academic Mate'te karar kıldım: Sami'den gelen SAM.</p>
+					<p>Fikir, o zamanlar yapabileceklerimin çok ötesindeydi ve bir sezonluk proje yıllara yayıldı. Her şeyin teknik tarafını anlamak ve onu olabildiğince ileri götürmek istiyorum. Ürünü bir türlü yayınlayamamamın sebeplerinden biri de bu. Biraz da lanet gibi.</p>
+				</li>
+				<li class="entry">
+					<p class="entry-meta"><time datetime="2024-07-04">4 Tem</time><span class="tag">Kurdum</span></p>
+					<h3>Oyuncak sürüm</h3>
+					<p>İlk prototip, LangChain ve Chroma ile yerel bir Ollama modeli çalıştırıyordu. 684 sayfalık bir PDF'in yalnızca ihtiyacın olan bölümlerini özetleyebiliyordu.</p>
+					<p>Mükemmeliyetçiliğim yüzünden neredeyse paylaşmayacaktım. O ay şöyle yazmışım: "En büyük engelimin kendim olduğunun farkındayım." Aynı ay web uygulamasını ilk kez bir sunucuda çalıştırdım.</p>
+				</li>
+				<li class="entry">
+					<p class="entry-meta"><time datetime="2024-09">Ağu–Eyl</time><span class="tag">Kurdum</span></p>
+					<h3>SvelteKit ve PocketBase</h3>
+					<p>SvelteKit ile bir tanıtım sayfası yaptım ve ilk fiyat paketlerini belirledim: Mate, Pal ve Buddy.</p>
+					<p>Backend için önce Appwrite'ı denedim. Ücretsiz planı cömert ve özellikle mobil uygulamalar için çok kullanışlı: push bildirimi, e-posta ve SMS gibi ihtiyaçları tek bir API üzerinden karşılayabiliyorsun. Ama SAM bir web uygulamasıydı ve bu özellikler benim için pek bir şey ifade etmiyordu. Kendi sunucumda çalıştırmak da çok sayıda servis demek; hepsini ayakta, güncel ve yedekli tutmak tek bir kişi için fazla operasyon yükü.</p>
+					<p>PocketBase'i seçtim. Hâlâ en sevdiğim backend: tek parça, anlaşılması ve kendi sunucumda çalıştırması kolay. Ama SQLite üzerinde çalışıyor ve yalnızca tek bir makinenin kapasitesi kadar büyüyebiliyor. Büyümesini istediğim bir ürün için bu yüzden doğru tercih değildi. (Hep büyük hayal kurdum. Hâlâ da kuruyorum.)</p>
+				</li>
+				<li class="entry bg-orange">
+					<p class="entry-meta"><time datetime="2024-09-18">18 Eyl</time><span class="tag">Değiştirdim</span></p>
+					<h3>Metni değil, sayfanın kendisini oku</h3>
+					<p>Her sayfayı doğrudan görselinden embedding'e çeviren ColPali'yi keşfettim ve SAM'i ona geçirdim. Böylece metin çıkarılırken kaybolan diyagramlar, tablolar ve denklemler de korunmaya başladı.</p>
+					<p>ColPali her sayfa için birden çok vektör (multi-vector) üretiyor. Chroma bunu desteklemediği için Qdrant'a geçtim.</p>
+				</li>
+				<li class="entry bg-pink">
+					<p class="entry-meta"><time datetime="2024-11">Eki–Kas</time><span class="tag">Denedim</span></p>
+					<h3>GPU sunucuları arasında mekik dokumak</h3>
+					<p>Embedding modelini sürekli bir yerden bir yere taşıdım: önce Beam, sonra AWS Lambda (ColPali CPU'da da çalışabildiği için orada GPU'suz denedim), ardından Modal, Lightning AI'ın LitServe'ü ve sonunda boşta kalınca kendini kapatan A100'lü AWS Batch. Daha iyi doğruluk için modeli de ColPali'den ColQwen'e geçirdim.</p>
+					<p>Tahmini maliyet, henüz tek bir öğrencim bile yokken ayda 330–410 $ tutuyordu. Bu arada Qdrant, MinIO ve PocketBase'i Dokploy, Traefik ve Cloudflare arkasında kendim barındırıyordum.</p>
+				</li>
+				<li class="timeline-year"><h2>2025</h2></li>
+				<li class="entry bg-orange">
+					<p class="entry-meta"><time datetime="2025-01-08">8 Oca</time><span class="tag">Değiştirdim</span></p>
+					<h3>Sıfırdan yeniden yazım</h3>
+					<p>Kütüphane ve bileşen seçenekleri çok daha zengin olduğu için SAM'i Next.js 15 ile baştan yazdım. Svelte ekosistemi o dönem ihtiyacım olan kütüphaneler açısından zayıftı; ben de hızlı ilerlemek istiyordum. Embedding'leri Voyage AI'ın multimodal API'sine taşıdım, böylece GPU sunucularına ihtiyacım kalmadı. Dosyalar da Cloudflare R2'ye taşındı.</p>
+					<p>Backend için Supabase'i küçük bir Hetzner sunucusuna kurmayı denedim. Kurulum hata verdi; zaten tek bir kişinin ayakta tutamayacağı kadar çok servis çalıştırıyor. Yönetilen sürümü de uymadı: ücretsiz projeler bir hafta kullanılmayınca duraklatılıyor ve en fazla iki tane açabiliyorsun.</p>
+					<p>Convex'i seçtim. Varsayılan olarak gerçek zamanlı, yerleşik önbelleği sayesinde ayrıca Redis çalıştırmam gerekmiyor ve backend fonksiyonları kodun geri kalanıyla aynı yerde duruyor. Daha az bileşen, daha az arıza ihtimali ve daha kolay bakım.</p>
+					<p>Ücretsiz planı da önemli bir sebepti. Convex sonradan bir davet sistemi ekleyince iş daha da iyi oldu: davet ettiğin her ekip (en fazla beş) ayda 1 milyon fonksiyon çağrısı ve 20 GB-saat işlem gücü ekliyor. Bunun üstüne 0,5 GB veritabanı alanı, 1 GB dosya alanı ve ayda 1'er GB veritabanı I/O'su ile çıkış trafiği de geliyor. Beş davet hakkının tamamını kullandım.</p>
+					<p>Bugün SAM; Google ile giriş, R2'ye yükleme, kalıcı iş akışları, hız limitleri, öğrenci başına kullanım ve harcama takibi, Polar ile ödeme ve PostHog analitiği için Convex bileşenlerini kullanıyor.</p>
+				</li>
+				<li class="entry">
+					<p class="entry-meta"><time datetime="2025-03">Mar</time><span class="tag">Düzelttim</span></p>
+					<h3>90 sayfa için on dakika</h3>
+					<p>Yaklaşık 90 sayfa görselini Voyage ile embedding'e çevirmek 10–11 dakika sürüyordu. Durumu Voyage ekibine bildirdim. Birkaç e-postadan sonra sorunun onlarda değil, benim kodumda olduğunu anladık. Çağrıları paralel süreçlerde çalışacak şekilde yeniden düzenledim ve sorun çözüldü. Voyage AI gerçekten çok iyi; MongoDB'nin onları satın almasına hiç şaşırmadım. Sonuna kadar hak ettiler, ekibi tebrik ederim.</p>
+				</li>
+				<li class="entry">
+					<p class="entry-meta"><time datetime="2025-04-23">23 Nis</time><span class="tag">Değiştirdim</span></p>
+					<h3>Kendi sunucumdan Railway'e</h3>
+					<p>Her şeyi Dokploy'da kendim barındırmak bana çok şey öğretti ama canlı ortam için fazla sorunluydu. SAM'i Railway'e taşıdım. O zamanlar şöyle düşünüyordum: "Railway sayesinde ölçeklenme konusunda fazla kafa yormama gerek kalmıyor."</p>
+					<p>Sonradan bunun da pek iyi bir fikir olmadığı ortaya çıktı. Otomatik ölçeklenme açıkken yapacağım tek bir hata bile beklenmedik derecede yüksek bir faturaya dönüşebilirdi. Railway de zaman zaman kesinti yaşıyordu ve bu kesintilere karşı elimde bir yedek plan yoktu.</p>
+				</li>
+				<li class="entry bg-pink">
+					<p class="entry-meta"><time datetime="2025-10">May–Eki</time><span class="tag">Denedim</span></p>
+					<h3>Çok iş, ama yayında hiçbir şey yok</h3>
+					<p>Çökmelere ve yeniden denemelere dayanıklı bir dosya işleme hattına ihtiyacım vardı. Bu yüzden dört kalıcı iş akışı aracını karşılaştırdım.</p>
+					<p><b>Temporal:</b> Beğendim ama kendi sunucumda çalıştırmak için çok fazla parçası var: ayrı frontend, history, matching ve worker servisleri, yanında da çalıştırmam gereken bir veritabanı.</p>
+					<p><b>Inngest:</b> Temporal'dan daha çok hoşuma gitti. Fonksiyonların kendi uygulamanda kalıyor, Inngest onları HTTP üzerinden adım adım çağırıyor. Sorun şu: her adım uygulamana giden yeni bir istek, bu yüzden uzun süren bir adım sunucunun zaman aşımı sınırına takılabiliyor.</p>
+					<p><b>Windmill:</b> Python ya da TypeScript script'lerini iş akışlarına ve iç araçlara çeviriyor, her script'in girdilerinden otomatik olarak bir form oluşturuyor. İç araçlar için harika ama başlı başına koca bir platform; SAM'in ihtiyacı ise tek bir hattan ibaretti.</p>
+					<p><b>Restate:</b> Bayıldığım araç. Rust ile yazılmış, sağlam, tek bir çalıştırılabilir dosya; yanında çalıştırmam gereken başka hiçbir şey yok. SAM'in yükleme worker'ı bugün hâlâ onun üzerinde çalışıyor.</p>
+					<p>Bunun yanında konu başlıklarına ayrılan, cevapları anlık akan bir sohbet ekranı ve bir bekleme listesi de yaptım. Ama hiçbiri öğrencilerin kullanımına sunulmadı. Haziranda günlüğüme şöyle yazmışım: "Henüz hiçbir şey yayınlayamadım." Bu kadar uzun sürdü, çünkü önce temeli doğru kurmak istedim.</p>
+				</li>
+				<li class="entry entry-with-art bg-blue">
+					<p class="entry-meta"><time datetime="2025-06">Haz</time><span class="tag">Askerlik</span></p>
+					<h3>Kısa bir askerlik molası</h3>
+					<p>Haziran 2025'te askerlik görevim için SAM'e kısa bir ara verdim. Sonra kaldığım yerden devam ettim.</p>
+					<svg class="entry-art" viewBox="0 0 100 140" role="img" aria-label="Selam veren bir asker"><g stroke="#161616" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="36" y="100" width="12" height="26" fill="#5b6b2f"/><rect x="52" y="100" width="12" height="26" fill="#5b6b2f"/><rect x="31" y="123" width="19" height="10" rx="3" fill="#161616"/><rect x="50" y="123" width="19" height="10" rx="3" fill="#161616"/><path d="M25 66 L24 94" fill="none" stroke-width="15"/><path d="M25 66 L24 94" fill="none" stroke="#6b7d36" stroke-width="9"/><path d="M68 66 L82 50 L67 33" fill="none" stroke-width="15"/><path d="M68 66 L82 50 L67 33" fill="none" stroke="#6b7d36" stroke-width="9"/><rect x="29" y="60" width="42" height="44" rx="9" fill="#6b7d36"/><rect x="29" y="90" width="42" height="7" fill="#3d4a1c"/><rect x="46" y="89" width="8" height="9" rx="1" fill="#f6c949"/><path d="M50 62 V88" fill="none" stroke-width="2"/><circle cx="24" cy="97" r="5" fill="#f2c9a0"/><circle cx="50" cy="42" r="17" fill="#f2c9a0"/><circle cx="44" cy="45" r="1.8" fill="#161616" stroke="none"/><circle cx="56" cy="45" r="1.8" fill="#161616" stroke="none"/><path d="M44 51 Q50 56 56 51" fill="none" stroke-width="2.5"/><path d="M31 38 C31 16 69 16 69 38 Z" fill="#6b7d36"/><path d="M26 38 H74" fill="none" stroke-width="4"/><path d="M37 27 C41 22 47 21 51 21" fill="none" stroke="#a9b86a" stroke-width="2.5"/><circle cx="66" cy="33" r="5.5" fill="#f2c9a0"/></g></svg>
+				</li>
+				<li class="timeline-year"><h2>2026</h2></li>
+				<li class="entry bg-pink">
+					<p class="entry-meta"><time datetime="2026-02-06">6 Şub</time><span class="tag">Ara verdim</span></p>
+					<h3>Az kalsın bırakıyordum</h3>
+					<p>Bırakmaya karar verdim. Piyasada birbirine benzeyen bir sürü ürün vardı, çevremden gelen baskı da giderek artıyordu. Neredeyse iki yıl tek başına bir şey üretip ortaya elle tutulur bir sonuç koyamamak gerçekten çok zor; en azından insanların kanıt diye kabul ettiği türden bir sonuç. (İpucu: dört harfli, "p" ile başlıyor.)</p>
+					<p>Ama fikre ve hikâyesine çoktan bağlanmıştım. Sanırım hâlâ da öyleyim. Bir hafta sonra SAM'i yeniden yazmak için plan hazırlıyordum.</p>
+				</li>
+				<li class="entry">
+					<p class="entry-meta"><time datetime="2026-03-24">24 Mar</time><span class="tag">Kurdum</span></p>
+					<h3>Temeller, yeniden</h3>
+					<p>Giriş, dersler, sınavlar, dosya yükleme ve embedding hattı yeniden çalışır hâle geldi. React Flow ile bir çalışma haritası da denedim, sonra kaldırdım.</p>
+				</li>
+				<li class="entry bg-pink">
+					<p class="entry-meta"><time datetime="2026-07-31">Tem</time><span class="tag">Denedim</span></p>
+					<h3>TanStack haftası</h3>
+					<p>SAM'i TanStack Start ile yeniden yazdım, bir hafta sonra Next.js'e geri döndüm. TanStack Start'ın arkasındaki fikri çok seviyorum ama ona henüz yeterince hâkim değildim, Next.js'i ise zaten iyi biliyordum.</p>
+					<p>Her şeye tek bir vaat üzerine yeniden başladım: ders materyallerini yükle, SAM onları bir çalışma planına çevirsin ve sırada ne öğrenmen gerektiğini söylesin.</p>
+				</li>
+				<li class="entry bg-orange">
+					<p class="entry-meta"><time datetime="2026-08-15">15 Ağu</time><span class="tag">Kurdum</span></p>
+					<h3>Baştan sona çalışıyor</h3>
+					<p>Sıfırdan açtığım bir Next.js 16 reposunda bir dosya ilk kez tüm süreci baştan sona tamamladı: yüklendi, Restate ile işlendi, Voyage ile embedding'e çevrildi, vektör veritabanına kaydedildi ve tamamlandı olarak işaretlendi. İlk kez her şey baştan sona çalışıyordu.</p>
+				</li>
+				<li class="entry bg-pink">
+					<p class="entry-meta"><time datetime="2026-09-09">Eyl</time><span class="tag">Bıraktım</span></p>
+					<h3>Daha az mimari</h3>
+					<p>Aradaki FastAPI katmanını kaldırdım, artık Convex aramayı doğrudan vektör veritabanında yapıyor.</p>
+					<p>Ghostlight'ı da ekledim: aradığın mesaja seni doğrudan götüren bir ⌘K araması. Bir de Ghostnotes var: beğendiğin bir cevabı notlarına kaydetmeni sağlıyor.</p>
+				</li>
+				<li class="entry">
+					<p class="entry-meta"><time datetime="2026-10-05">Eyl–Eki</time><span class="tag">Kurdum</span></p>
+					<h3>Maskot olarak bir hayalet</h3>
+					<p>Duolingo'nun baykuşu bana ilham verdi. Bir maskot, ders çalışırken insanın kendini daha az yalnız hissetmesini sağlayabilir. Duolingo karakterlerini Rive ile canlandırıyor; ben de Rive öğrenmeye başladım.</p>
+					<p>SAM'in maskotu tüylü, sevimli bir hayalet oldu: sınav haftasında ihtiyaç duyduğunda yanında beliren bir arkadaş. Basit bir ikon olarak başladı. Sonra adım adım onu Rive ile canlandırılmış bir karaktere dönüştürmeyi öğrendim. Artık kendi hâlinde durabiliyor, dinleyebiliyor, düşünebiliyor, yardım edebiliyor; mutlu, şaşkın, üzgün ya da uykulu görünebiliyor.</p>
+					<p>İki özelliğin adı da ondan geliyor: Ghostlight ve Ghostnotes.</p>
+				</li>
+				<li class="entry bg-yellow">
+					<p class="entry-meta"><time datetime="2026-10-06">6 Eki</time><span class="tag">Yayında</span></p>
+					<h3>Ücretsiz plan yok, ödeme duvarı var</h3>
+					<p>Polar ile ödemeyi ve hesap silmeyi ekledim. Ücretsiz plan ya da deneme süresi yoktu; böylece maliyetli özellikler, biri ödeme yapmadan hiç çalışmıyordu.</p>
+					<p>SAM'in tasarımını da baştan yeniledim: "SaaS paneli değil, güzel bir çalışma masası." Ana renk mavi, çünkü Sami maviyi seviyor. (Kendisine sordum.)</p>
+				</li>
+				<li class="entry">
+					<p class="entry-meta"><time datetime="2026-10-17">17 Eki</time><span class="tag">Kurdum</span></p>
+					<h3>Güvenilir yükleme, yeniden Qdrant</h3>
+					<p>Yüklemeler Restate üzerinde çalışan ayrı bir Python worker'a taşındı. Her dosyayı PDF'e çeviriyor, her sayfayı görsele dönüştürüyor, Voyage ile embedding'e çeviriyor ve Qdrant'ta sayfa başına bir vektör olarak saklıyor.</p>
+					<p>Restate tamamlanan her adımı kaydediyor. Bir yükleme yarıda kalırsa kaldığı yerden devam ediyor; böylece aynı embedding'lerin maliyetini ikinci kez ödemiyorum.</p>
+					<p>Bir süre Qdrant ile LanceDB arasında gidip geldim, ikisini de kullandım. SAM'in verisi çok büyük değil ve Qdrant'ı kendi sunucumda çalıştırmak kolay, bu yüzden Qdrant kazandı. Yine de LanceDB'nin adını çok daha fazla duyacağımızı düşünüyorum: vektörleri, geldikleri görsel, metin ve metadata ile aynı tabloda tutuyor.</p>
+					<p>Bugün kendi sunucum Qdrant'ı, worker'ı ve frontend'i çalıştırıyor. Convex ise yönetilen bir hizmet olarak kalıyor.</p>
+				</li>
+				<li class="entry bg-pink">
+					<p class="entry-meta"><time datetime="2026-10-18">18 Eki</time><span class="tag">Bıraktım</span></p>
+					<h3>Model seçiciyi kaldırdım</h3>
+					<p>Hangi yapay zekâ modelinin kullanılacağı, öğrencilerin uğraşması gereken bir şey değil. O gün Hick Yasası'nı öğrendim: insanlara ne kadar çok seçenek sunarsan, karar vermeleri o kadar uzun sürer. Model seçme ekranını kaldırdım ve her şeyi tek bir modelle çalıştırmaya başladım.</p>
+				</li>
+				<li class="entry bg-pink">
+					<p class="entry-meta"><time datetime="2026-10-21">21 Eki</time><span class="tag">Denedim</span></p>
+					<h3>Görüntüleyici, kaynaklar, sonra ikisi birden</h3>
+					<p>Ayrı belge görüntüleyiciyi kaldırdım, yerine üzerine gelince önizleme açan kaynak etiketleri koydum. Dört gün sonra PDF okuyucu geri döndü, bu kez sohbet ekranının yanında.</p>
+					<p>Aynı hafta sürpriz quizler, web araması ve daha geniş bir arama geldi: SAM artık daha çok sayfaya bakıyor, sonra yalnızca en alakalılarını tutuyor.</p>
+				</li>
+				<li class="entry bg-teal">
+					<p class="entry-meta"><time datetime="2026-10-24">24 Eki</time><span class="tag">Ölçtüm</span></p>
+					<h3>Gerçek bir benchmark</h3>
+					<p>SAM'i ViDoRe V3 Computer Science üzerinde ölçtüm: iki OpenStax ders kitabı, 1.360 sayfa ve doğru sayfaları insanların işaretlediği 215 soru.</p>
+					<p>Soruların %94,9'unda doğru sayfa SAM'in ilk 4 sonucu arasında çıkıyor. Cevapların %89,3'ü hem doğru, hem de kaynak olarak doğru sayfalardan en az birini gösteriyor.</p>
+				</li>
+				<li class="entry bg-pink">
+					<p class="entry-meta"><time datetime="2026-10-28">28 Eki</time><span class="tag">Deney</span></p>
+					<h3>Ders kayıtlarından notlar</h3>
+					<p>Ders kaydını, içinde yalnızca dersin kendisi kalan bir çalışma notuna dönüştüren bir deney. Whisper ses kaydını yazıya döküyor, ardından küçük sohbetleri ve şakaları ayıklayan bir filtre devreye giriyor; hocanın anlattıkları ise hiç değiştirilmeden kalıyor.</p>
+					<p>Sonra bunun bambaşka bir ürün olduğunu fark ettim. Bu yüzden şimdilik SAM'in dışında, ayrı bir deney olarak kalmasına karar verdim.</p>
+				</li>
+				<li class="entry bg-teal">
+					<p class="entry-meta"><time datetime="2026-11-08">8 Kas</time><span class="tag">Ölçtüm</span></p>
+					<h3>SAM'in kendi test seti</h3>
+					<p>Herkese açık benchmark'lar, öğrencilerin gerçekten kullandığı dosyaları pek temsil etmiyor. Bu yüzden gerçek materyallerden yaklaşık 70 test senaryosu hazırladım: slaytlar, bütün dersi kapsayan sorular, alıştırmalar, başka diller, taranmış sayfalar ve öğrencilerin sorun bildirdiği sohbetler.</p>
+					<p>15 Kasım itibarıyla SAM 69 senaryonun 68'ini geçiyordu. Sonuncusu üzerinde hâlâ çalışıyorum.</p>
+				</li>
+				<li class="entry bg-pink">
+					<p class="entry-meta"><time datetime="2026-11-29">29 Kas</time><span class="tag">Denedim</span></p>
+					<h3>Daha iyi prompt'lar?</h3>
+					<p>Bir prompt laboratuvarı kurdum ve farklı sistem prompt'larını denedim.</p>
+					<p>Aynı prompt'u iki kez çalıştırınca bile sonuçlar yaklaşık 3 puan farklı çıkıyor (%89,0 ve %86,3). İki yeni prompt da bu doğal değişkenliği aşamadı, ben de orijinalinde kaldım.</p>
+				</li>
+				<li class="entry bg-yellow">
+					<p class="entry-meta"><time datetime="2026-12-09">9 Ara</time><span class="tag">Değiştirdim</span></p>
+					<h3>Sonunda ücretsiz plan</h3>
+					<p>Ekimde ücretsiz plan olmayacağını söylemiştim. Aralıkta ise iki haftalık yoğun bir çalışma temposuna, bir yarıyıla ve bir akademik yıla göre ayarlanmış üç plan ikiye indi: Ücretsiz ve Pro.</p>
+					<p>Pro haftalık <span class="redacted" role="img" aria-label="gizli">██</span> $ ya da aylık <span class="redacted" role="img" aria-label="gizli">██</span> $; Ücretsiz planda <span class="redacted" role="img" aria-label="gizli">█</span> ders ve <span class="redacted" role="img" aria-label="gizli">███</span> sayfa var. Lansmana kadar gizli. Hayalete sormaya da kalkma, o da söylemiyor.</p>
+				</li>
+			</ol>
+
+			<p class="journal-end">Hâlâ geliştiriyorum. Bu fikre benim kadar inanıyorsan ve denemek istiyorsan bana <a href="tr.html#iletisim">bir merhaba de</a>.</p>
+		</main>
+
+		<footer class="footer">© 2026 Atadan Icen</footer>
+	</div>
+</body>
+</html>

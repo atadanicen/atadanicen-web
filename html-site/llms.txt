@@ -1,0 +1,30 @@
+# Atadan Icen
+
+> Atadan Icen is a computer engineer in Türkiye who builds full-stack web apps and AI systems: RAG pipelines, AI agents, machine learning models and computer vision. Former engineer at Jotform. Open to new work.
+
+- Email: hello@atadanicen.com
+- GitHub: https://github.com/atadanicen
+- LinkedIn: https://www.linkedin.com/in/atadanicen
+- Languages: Turkish, English
+- Skills: Next.js, Svelte, FastAPI, Python, LangChain, Convex, RAG, AI agents, Stable Diffusion, SBERT, YOLOv5
+
+## Pages
+
+- [Home (English)](https://atadanicen.com/): projects, background and contact
+- [Ana sayfa (Türkçe)](https://atadanicen.com/tr.html): the same page in Turkish
+- [How I am building SAM](https://atadanicen.com/sam.html): build journal of Smart Academic Mate
+- [SAM yapım günlüğü (Türkçe)](https://atadanicen.com/sam-tr.html): the same journal in Turkish
+
+## Projects
+
+- Smart Academic Mate: a study assistant built on multimodal RAG. Students upload their course files, and SAM answers from their own pages and shows where each answer came from. Built solo with Next.js, Convex, Qdrant and Restate. In progress.
+- [AI Travel Planner](https://github.com/atadanicen/travel-planner): a multi-agent app that builds personalized travel plans. [Demo video](https://www.youtube.com/watch?v=Gmj6a3h-MRU).
+- [Photo Generator](https://github.com/atadanicen/realistic-photo-generator): generates realistic photos from a picture of your face. [Demo video](https://www.youtube.com/watch?v=xxblO1S0vpI).
+- [Near Earth Observation](https://github.com/atadanicen/near-earth-observation) ([live demo](https://near-earth-observation.streamlit.app)): explore asteroid flybys from NASA data, up to 31 days at a time.
+- [Currency Minds](https://github.com/atadanicen/currency-minds): a currency converter with history charts, built on European Central Bank rates.
+- Trajectory Prediction: predicts where moving objects go next, in real time, with YOLOv5 and Kalman filters.
+
+## Jotform internship
+
+- Risky Form Detection: a machine learning model that flags malicious forms, with a 98% F1 score.
+- Form Template Recommendation: semantic search via SBERT embeddings: users describe the form they need in their own words and get the templates closest in meaning, even when they share no keywords.

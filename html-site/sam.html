@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>How I'm building SAM · Atadan Icen</title>
+	<meta name="description" content="A build journal of Smart Academic Mate, a study assistant with multimodal RAG: what I built, what I tried, what I dropped and what I measured.">
+	<meta name="author" content="Atadan Icen">
+	<meta name="theme-color" content="#f6ead6">
+	<link rel="icon" href="/favicon.ico" sizes="32x32">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+	<link rel="canonical" href="https://atadanicen.com/sam.html">
+	<link rel="alternate" hreflang="en" href="https://atadanicen.com/sam.html">
+	<link rel="alternate" hreflang="tr" href="https://atadanicen.com/sam-tr.html">
+	<link rel="alternate" hreflang="x-default" href="https://atadanicen.com/sam.html">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="How I'm building SAM · Atadan Icen">
+	<meta property="og:description" content="A build journal of Smart Academic Mate: what I built, tried, dropped and measured.">
+	<meta property="og:url" content="https://atadanicen.com/sam.html">
+	<meta property="og:site_name" content="Atadan Icen">
+	<meta property="og:image" content="https://atadanicen.com/images/atadanicen.jpg">
+	<meta property="og:image:width" content="480">
+	<meta property="og:image:height" content="640">
+	<meta property="og:locale" content="en_US">
+	<meta name="twitter:card" content="summary">
+	<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="fonts/archivo-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<div class="page">
+		<header class="nav">
+			<a href="index.html" class="nav-logo" aria-label="Home"><svg class="logo-mark" viewBox="18 0 80 80" aria-hidden="true"><text class="logo-letters" x="27" y="78">aı</text><g class="logo-throw"><g transform="translate(60 3) scale(.5) rotate(-20 32 32)"><g class="logo-ball-body"><circle class="ball-shadow" cx="35" cy="35" r="27"/><path class="ball-bottom" d="M5,32 A27,27 0 0 0 59,32 Z"/><path class="ball-lid" d="M5,32 A27,27 0 0 1 59,32 Z"/><circle class="ball-button" cx="32" cy="32" r="6.5"/></g></g></g><path class="ball-sparks" d="M76,-4 V-10 M93,4 L98,-1 M59,4 L54,-1"/></svg></a>
+			<nav>
+				<a href="index.html#projects" class="pill">Projects</a>
+			</nav>
+			<div class="nav-actions">
+				<a href="sam-tr.html" class="pill" hreflang="tr" lang="tr" aria-label="Türkçe"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>TR</a>
+				<a href="index.html#contact" class="pill">Contact ↗</a>
+			</div>
+		</header>
+
+		<main class="journal">
+			<p class="tag">Build journal</p>
+			<h1 class="section-title">How I'm building SAM</h1>
+			<p class="journal-intro">SAM (Smart Academic Mate) is a study assistant. Students upload their course files, and SAM answers from their own pages and shows where each answer came from. I've been building it alone since June 2024. Along the way I rewrote it in three frameworks, moved it across about eight hosting setups, switched vector databases three times and almost quit twice. This is the journal: what I built, what I tried, what I threw away and what I measured.</p>
+			<p class="chip">Next.js · Convex · Vercel AI SDK · Voyage multimodal · Qdrant · Restate · Python · R2 · Polar</p>
+
+			<ol class="timeline">
+				<li class="timeline-year"><h2>2024</h2></li>
+				<li class="entry">
+					<p class="entry-meta"><time datetime="2024-06">Jun 2024</time><span class="tag">Started</span></p>
+					<h3>Where it started</h3>
+					<p>In June 2024 I joined Buildspace Nights &amp; Weekends Season 5 to build something of my own. While I was deciding what to build, I saw how much my friends struggled with exams. We often walked into a final already exhausted and short on time. I started SAM to help with that.</p>
+					<p>The name came from my friend Sami, who got us through the hardest nights before exams. After days of names like SophiAID, ExamEase and CramGenie, it became Smart Academic Mate: SAM, after Sami.</p>
+					<p>The idea turned out much bigger than what I knew how to build back then, and one season became years. I want to understand the technical side of everything and push it as far as I can. That is also what keeps me from shipping. Partly a curse.</p>
+				</li>
+				<li class="entry">
+					<p class="entry-meta"><time datetime="2024-07-04">Jul 4</time><span class="tag">Built</span></p>
+					<h3>The toy version</h3>
+					<p>The first prototype ran a local Ollama model with LangChain and Chroma. It could summarize just the parts you needed from a 684-page PDF.</p>
+					<p>I almost didn't post it out of perfectionism: "I realize that I am my biggest obstacle." That month the web app also got its first server.</p>
+				</li>
+				<li class="entry">
+					<p class="entry-meta"><time datetime="2024-09">Aug–Sep</time><span class="tag">Built</span></p>
+					<h3>SvelteKit and PocketBase</h3>
+					<p>I built a SvelteKit landing page and set up the first pricing tiers: Mate, Pal and Buddy.</p>
+					<p>For the backend I first tried Appwrite. Its free plan is generous, and it's great for mobile apps: one API for push notifications, email and SMS. But SAM is a web app, so that didn't help me. Self-hosting it also means running a lot of services, and keeping all of them up, updated and backed up is too much operations work for one person.</p>
+					<p>I went with PocketBase. It's still the backend I like most: one piece, easy to understand and easy to self-host. But it runs on SQLite and can only grow on one machine, so it wasn't a fit for something that could get big. (Big dreamer. Still am.)</p>
+				</li>
+				<li class="entry bg-orange">
+					<p class="entry-meta"><time datetime="2024-09-18">Sep 18</time><span class="tag">Changed</span></p>
+					<h3>Read the page, not the text</h3>
+					<p>I found ColPali, which turns each page into an embedding straight from its image. I switched SAM to it. Diagrams, tables and equations now survive, where pulling out the text used to lose them.</p>
+					<p>ColPali gives each page many vectors (multi-vector), and Chroma can't store that, so I moved to Qdrant.</p>
+				</li>
+				<li class="entry bg-pink">
+					<p class="entry-meta"><time datetime="2024-11">Oct–Nov</time><span class="tag">Tried</span></p>
+					<h3>The GPU hosting carousel</h3>
+					<p>The embedding model kept moving: first Beam, then AWS Lambda (ColPali can also run on CPU, so I tried it there without a GPU), then Modal, Lightning AI's LitServe, and finally AWS Batch on an A100 instance that shuts down when idle. The model changed too, from ColPali to ColQwen, for better accuracy.</p>
+					<p>The cost estimate came to $330–410 a month, before a single student. Meanwhile I self-hosted Qdrant, MinIO and PocketBase behind Dokploy, Traefik and Cloudflare.</p>
+				</li>
+				<li class="timeline-year"><h2>2025</h2></li>
+				<li class="entry bg-orange">
+					<p class="entry-meta"><time datetime="2025-01-08">Jan 8</time><span class="tag">Changed</span></p>
+					<h3>The rewrite</h3>
+					<p>I rewrote SAM in Next.js 15 for its rich set of libraries and components. Svelte's ecosystem was thin on the libraries I needed at the time, and I wanted to move fast. Embeddings moved to Voyage AI's multimodal API, so there were no more GPUs to run. Files moved to Cloudflare R2.</p>
+					<p>For the backend, I tried self-hosting Supabase on a small Hetzner server. The install failed, and it runs too many services for one person to keep healthy anyway. The managed version didn't fit either: free projects pause after a week without use, and you only get two.</p>
+					<p>I picked Convex. It's real-time by default, has a built-in cache so there's no Redis to run, and the backend functions live next to the rest of the code. Fewer moving parts, less to break, easier to fix.</p>
+					<p>Its free plan was a big reason too. Later, Convex added referrals and made it even better: each team you refer, up to five, adds 1M function calls and 20 GB-hours of compute a month, plus 0.5 GB of database storage, 1 GB of file storage, and 1 GB each of database I/O and outbound traffic a month. I collected all five.</p>
+					<p>Today SAM uses Convex components for Google sign-in, R2 uploads, durable workflows, rate limits, usage and spend per student, Polar billing and PostHog analytics.</p>
+				</li>
+				<li class="entry">
+					<p class="entry-meta"><time datetime="2025-03">Mar</time><span class="tag">Fixed</span></p>
+					<h3>Ten minutes for 90 pages</h3>
+					<p>Embedding about 90 page images through Voyage took 10–11 minutes. I reported it to Voyage. After a couple of emails, it turned out the mistake was in my implementation, not on their side. I rebuilt the calls to run in parallel processes. Voyage AI is really good: no surprise MongoDB acquired them. Well deserved, congrats to the team.</p>
+				</li>
+				<li class="entry">
+					<p class="entry-meta"><time datetime="2025-04-23">Apr 23</time><span class="tag">Changed</span></p>
+					<h3>From my own servers to Railway</h3>
+					<p>Self-hosting everything on Dokploy taught me a lot, but it was too buggy for production. I moved SAM to Railway. At the time I thought: "Thanks to Railway I don't think much about scaling."</p>
+					<p>Later it turned out that wasn't a great idea either. With automatic scaling, one mistake of mine could have become an expensive bill. Railway itself also went down from time to time, and I had no fallback plan for those outages.</p>
+				</li>
+				<li class="entry bg-pink">
+					<p class="entry-meta"><time datetime="2025-10">May–Oct</time><span class="tag">Tried</span></p>
+					<h3>Busy, but nothing shipped</h3>
+					<p>I needed file processing that survives crashes and retries, so I compared four durable workflow tools.</p>
+					<p><b>Temporal:</b> I liked it, but self-hosting it has too many parts: separate frontend, history, matching and worker services, plus a database to run next to them.</p>
+					<p><b>Inngest:</b> I liked it more than Temporal. Your functions stay in your own app, and Inngest calls them step by step over HTTP. The catch: every step is a new request into your app, so a long step runs into your host's timeout.</p>
+					<p><b>Windmill:</b> It turns Python or TypeScript scripts into workflows and internal tools, with a form generated from each script's inputs. Great for internal tools, but it's a whole platform, and SAM needed one pipeline.</p>
+					<p><b>Restate:</b> The one I love. Solid: a single binary written in Rust, with nothing else to run. SAM's upload worker still runs on it today.</p>
+					<p>I also built chat with threads and streaming answers, and a waitlist. None of it reached students. In June I wrote: "I didn't ship anything yet." It took this long because I wanted to get the foundation right first.</p>
+				</li>
+				<li class="entry entry-with-art bg-blue">
+					<p class="entry-meta"><time datetime="2025-06">Jun</time><span class="tag">Service</span></p>
+					<h3>A short military break</h3>
+					<p>In June 2025 I put SAM down for a while to do my military service. A short break, then back to building.</p>
+					<svg class="entry-art" viewBox="0 0 100 140" role="img" aria-label="A saluting soldier"><g stroke="#161616" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="36" y="100" width="12" height="26" fill="#5b6b2f"/><rect x="52" y="100" width="12" height="26" fill="#5b6b2f"/><rect x="31" y="123" width="19" height="10" rx="3" fill="#161616"/><rect x="50" y="123" width="19" height="10" rx="3" fill="#161616"/><path d="M25 66 L24 94" fill="none" stroke-width="15"/><path d="M25 66 L24 94" fill="none" stroke="#6b7d36" stroke-width="9"/><path d="M68 66 L82 50 L67 33" fill="none" stroke-width="15"/><path d="M68 66 L82 50 L67 33" fill="none" stroke="#6b7d36" stroke-width="9"/><rect x="29" y="60" width="42" height="44" rx="9" fill="#6b7d36"/><rect x="29" y="90" width="42" height="7" fill="#3d4a1c"/><rect x="46" y="89" width="8" height="9" rx="1" fill="#f6c949"/><path d="M50 62 V88" fill="none" stroke-width="2"/><circle cx="24" cy="97" r="5" fill="#f2c9a0"/><circle cx="50" cy="42" r="17" fill="#f2c9a0"/><circle cx="44" cy="45" r="1.8" fill="#161616" stroke="none"/><circle cx="56" cy="45" r="1.8" fill="#161616" stroke="none"/><path d="M44 51 Q50 56 56 51" fill="none" stroke-width="2.5"/><path d="M31 38 C31 16 69 16 69 38 Z" fill="#6b7d36"/><path d="M26 38 H74" fill="none" stroke-width="4"/><path d="M37 27 C41 22 47 21 51 21" fill="none" stroke="#a9b86a" stroke-width="2.5"/><circle cx="66" cy="33" r="5.5" fill="#f2c9a0"/></g></svg>
+				</li>
+				<li class="timeline-year"><h2>2026</h2></li>
+				<li class="entry bg-pink">
+					<p class="entry-meta"><time datetime="2026-02-06">Feb 6</time><span class="tag">Paused</span></p>
+					<h3>Almost quitting</h3>
+					<p>I decided to stop. There were tons of competing products, and the pressure from people around me kept growing. Building something alone for almost two years with nothing tangible to show for it is really hard, at least nothing people accept as proof. (Hint: it rhymes with honey.)</p>
+					<p>But I was already too attached to the idea and its story. I think I still am. A week later I was writing a plan to rebuild it.</p>
+				</li>
+				<li class="entry">
+					<p class="entry-meta"><time datetime="2026-03-24">Mar 24</time><span class="tag">Built</span></p>
+					<h3>The basics, again</h3>
+					<p>Sign-in, courses and exams, uploads and the embedding pipeline all worked again. I also tried a study map in React Flow, then removed it.</p>
+				</li>
+				<li class="entry bg-pink">
+					<p class="entry-meta"><time datetime="2026-07-31">Jul</time><span class="tag">Tried</span></p>
+					<h3>The TanStack week</h3>
+					<p>I rewrote SAM in TanStack Start, and a week later went back to Next.js. I love the idea of TanStack Start, but I wasn't familiar enough with it yet, and I knew Next.js well.</p>
+					<p>I restarted around one promise: upload your course materials, and SAM turns them into a study plan and tells you what to learn next.</p>
+				</li>
+				<li class="entry bg-orange">
+					<p class="entry-meta"><time datetime="2026-08-15">Aug 15</time><span class="tag">Built</span></p>
+					<h3>It works end to end</h3>
+					<p>On a fresh Next.js 16 repo, a file went all the way through for the first time: uploaded, processed by Restate, embedded by Voyage, stored in the vector database and marked done.</p>
+				</li>
+				<li class="entry bg-pink">
+					<p class="entry-meta"><time datetime="2026-09-09">Sep</time><span class="tag">Dropped</span></p>
+					<h3>Less architecture</h3>
+					<p>I removed the FastAPI layer in the middle, so Convex now searches the vector database directly.</p>
+					<p>I also added Ghostlight, a ⌘K search that takes you to the exact message you found, and Ghostnotes, which saves a good answer to your notes.</p>
+				</li>
+				<li class="entry">
+					<p class="entry-meta"><time datetime="2026-10-05">Sep–Oct</time><span class="tag">Built</span></p>
+					<h3>A ghost for a mascot</h3>
+					<p>Duolingo's owl was my inspiration. A mascot can make studying feel less lonely, and Duolingo brings its characters to life with Rive, so I started learning Rive myself.</p>
+					<p>SAM's mascot became a fluffy, friendly ghost: the friend who shows up when you need one during exam week. It started as a simple icon. Then, step by step, I learned to turn it into a character animated in Rive that can idle, listen, think, help, and look happy, confused, sad or sleepy.</p>
+					<p>It also gave two features their names: Ghostlight and Ghostnotes.</p>
+				</li>
+				<li class="entry bg-yellow">
+					<p class="entry-meta"><time datetime="2026-10-06">Oct 6</time><span class="tag">Shipped</span></p>
+					<h3>A paywall, no free plan</h3>
+					<p>I added billing with Polar, and account deletion. There was no free plan and no trial, so the expensive features never ran before someone paid.</p>
+					<p>SAM also got a new look: "a good study desk, not a SaaS dashboard". The main color is blue, because Sami likes blue. (I asked him.)</p>
+				</li>
+				<li class="entry">
+					<p class="entry-meta"><time datetime="2026-10-17">Oct 17</time><span class="tag">Built</span></p>
+					<h3>Reliable uploads, back on Qdrant</h3>
+					<p>Uploads moved to their own Python worker running on Restate. It converts each file to PDF, renders every page as an image, embeds it with Voyage and stores one vector per page in Qdrant.</p>
+					<p>Restate saves every step as it finishes. If an upload fails halfway, it picks up where it stopped and never pays for the same embeddings twice.</p>
+					<p>I went back and forth between Qdrant and LanceDB and used both. SAM's data isn't huge and Qdrant is easy to self-host, so Qdrant won. I still think we'll hear a lot more about LanceDB: it keeps vectors in the same table as the images, text and metadata they came from.</p>
+					<p>Today my own server runs Qdrant, the worker and the frontend. Convex stays managed.</p>
+				</li>
+				<li class="entry bg-pink">
+					<p class="entry-meta"><time datetime="2026-10-18">Oct 18</time><span class="tag">Dropped</span></p>
+					<h3>The model picker</h3>
+					<p>Choosing an AI model isn't a decision students should have to make. That day I learned Hick's Law: the more options you give people, the longer it takes them to choose. I removed the picker and ran everything on one model.</p>
+				</li>
+				<li class="entry bg-pink">
+					<p class="entry-meta"><time datetime="2026-10-21">Oct 21</time><span class="tag">Tried</span></p>
+					<h3>Viewer, citations, then both</h3>
+					<p>I dropped the separate document viewer in favor of citations you can hover to preview. Four days later a PDF reader came back, this time next to the chat.</p>
+					<p>The same week brought pop quizzes, web search, and a wider search where SAM looks at more pages and then keeps only the best ones.</p>
+				</li>
+				<li class="entry bg-teal">
+					<p class="entry-meta"><time datetime="2026-10-24">Oct 24</time><span class="tag">Measured</span></p>
+					<h3>A real benchmark</h3>
+					<p>I measured SAM on ViDoRe V3 Computer Science: two OpenStax textbooks, 1,360 pages and 215 questions where people marked the right pages.</p>
+					<p>A right page is in SAM's top 4 results 94.9% of the time. 89.3% of answers are both correct and cite a right page.</p>
+				</li>
+				<li class="entry bg-pink">
+					<p class="entry-meta"><time datetime="2026-10-28">Oct 28</time><span class="tag">Experiment</span></p>
+					<h3>Lecture recordings into notes</h3>
+					<p>An experiment that turns a lecture recording into a study note with only the lesson in it. Whisper writes down the audio, a filter removes small talk and jokes, and the explanations are never rewritten.</p>
+					<p>Then I realized it's a whole different product. So it stays an experiment, outside SAM.</p>
+				</li>
+				<li class="entry bg-teal">
+					<p class="entry-meta"><time datetime="2026-11-08">Nov 8</time><span class="tag">Measured</span></p>
+					<h3>SAM's own test set</h3>
+					<p>Public benchmarks don't look like students' files. So I wrote about 70 test cases from real material: slides, questions about a whole course, practice, other languages, scanned pages and chats students reported.</p>
+					<p>By November 15, SAM passed 68 of 69. I'm still working on that last one.</p>
+				</li>
+				<li class="entry bg-pink">
+					<p class="entry-meta"><time datetime="2026-11-29">Nov 29</time><span class="tag">Tried</span></p>
+					<h3>Better prompts?</h3>
+					<p>I built a prompt lab and tested different system prompts.</p>
+					<p>Two runs of the same prompt already differ by about 3 points (89.0% and 86.3%). Neither new prompt beat that noise, so I kept the original.</p>
+				</li>
+				<li class="entry bg-yellow">
+					<p class="entry-meta"><time datetime="2026-12-09">Dec 9</time><span class="tag">Changed</span></p>
+					<h3>A free plan after all</h3>
+					<p>In October I said no free plan. In December, the three plans sized for a sprint, a semester and an academic year became two: Free and Pro.</p>
+					<p>Pro costs $<span class="redacted" role="img" aria-label="hidden">██</span> a week or $<span class="redacted" role="img" aria-label="hidden">██</span> a month, and Free gets <span class="redacted" role="img" aria-label="hidden">█</span> course and <span class="redacted" role="img" aria-label="hidden">███</span> pages. Classified until launch. Don't bother asking the ghost, it won't tell you either.</p>
+				</li>
+			</ol>
+
+			<p class="journal-end">Still building. If you're as invested in this idea as I am and want to try it, <a href="index.html#contact">say hello</a>.</p>
+		</main>
+
+		<footer class="footer">© 2026 Atadan Icen</footer>
+	</div>
+</body>
+</html>
