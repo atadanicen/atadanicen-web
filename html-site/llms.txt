@@ -11,9 +11,9 @@
 ## Pages
 
 - [Home (English)](https://atadanicen.com/): projects, background and contact
-- [Ana sayfa (Türkçe)](https://atadanicen.com/tr.html): the same page in Turkish
-- [How I am building SAM](https://atadanicen.com/sam.html): build journal of Smart Academic Mate
-- [SAM yapım günlüğü (Türkçe)](https://atadanicen.com/sam-tr.html): the same journal in Turkish
+- [Ana sayfa (Türkçe)](https://atadanicen.com/tr): the same page in Turkish
+- [How I am building SAM](https://atadanicen.com/sam): build journal of Smart Academic Mate
+- [SAM yapım günlüğü (Türkçe)](https://atadanicen.com/sam-tr): the same journal in Turkish
 
 ## Projects
 

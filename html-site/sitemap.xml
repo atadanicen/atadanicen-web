@@ -4,28 +4,28 @@
 		<loc>https://atadanicen.com/</loc>
 		<lastmod>2026-12-11</lastmod>
 		<xhtml:link rel="alternate" hreflang="en" href="https://atadanicen.com/"/>
-		<xhtml:link rel="alternate" hreflang="tr" href="https://atadanicen.com/tr.html"/>
+		<xhtml:link rel="alternate" hreflang="tr" href="https://atadanicen.com/tr"/>
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://atadanicen.com/"/>
 	</url>
 	<url>
-		<loc>https://atadanicen.com/tr.html</loc>
+		<loc>https://atadanicen.com/tr</loc>
 		<lastmod>2026-12-11</lastmod>
 		<xhtml:link rel="alternate" hreflang="en" href="https://atadanicen.com/"/>
-		<xhtml:link rel="alternate" hreflang="tr" href="https://atadanicen.com/tr.html"/>
+		<xhtml:link rel="alternate" hreflang="tr" href="https://atadanicen.com/tr"/>
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://atadanicen.com/"/>
 	</url>
 	<url>
-		<loc>https://atadanicen.com/sam.html</loc>
+		<loc>https://atadanicen.com/sam</loc>
 		<lastmod>2026-12-11</lastmod>
-		<xhtml:link rel="alternate" hreflang="en" href="https://atadanicen.com/sam.html"/>
-		<xhtml:link rel="alternate" hreflang="tr" href="https://atadanicen.com/sam-tr.html"/>
-		<xhtml:link rel="alternate" hreflang="x-default" href="https://atadanicen.com/sam.html"/>
+		<xhtml:link rel="alternate" hreflang="en" href="https://atadanicen.com/sam"/>
+		<xhtml:link rel="alternate" hreflang="tr" href="https://atadanicen.com/sam-tr"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://atadanicen.com/sam"/>
 	</url>
 	<url>
-		<loc>https://atadanicen.com/sam-tr.html</loc>
+		<loc>https://atadanicen.com/sam-tr</loc>
 		<lastmod>2026-12-11</lastmod>
-		<xhtml:link rel="alternate" hreflang="en" href="https://atadanicen.com/sam.html"/>
-		<xhtml:link rel="alternate" hreflang="tr" href="https://atadanicen.com/sam-tr.html"/>
-		<xhtml:link rel="alternate" hreflang="x-default" href="https://atadanicen.com/sam.html"/>
+		<xhtml:link rel="alternate" hreflang="en" href="https://atadanicen.com/sam"/>
+		<xhtml:link rel="alternate" hreflang="tr" href="https://atadanicen.com/sam-tr"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://atadanicen.com/sam"/>
 	</url>
 </urlset>
